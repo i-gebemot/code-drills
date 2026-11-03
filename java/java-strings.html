@@ -59,18 +59,23 @@ public static int $count$(String str, char ch) {
 $} $                            {2}
     ~r hr return-is-missing
 
-print($count$("aaabbc", 'a'));
-        ^what ~g hr func-name                   {1}
-print($count$("aaabbc", 'b'));
-        ^what ~g hr func-name                   {1}
-print($count$("aaabbc", 'c'));
-        ^what ~g hr func-name                   {1}
+print($count$("aaabbc", 'a'));  // $3$
+    ^what ~g hr func-name           {1}!
+    ^? ~g ht result                 {+}
+print($count$("aaabbc", 'b'));  // $2$
+    ^what ~g hr func-name           {1}
+    ^? ~g ht result                 {+}
+print($count$("aaabbc", 'c'));  // $1$
+    ^what ~g hr func-name           {1}
+    ^? ~g ht result                 {+}
 </drill>
 
 <!---------------------------------------------------------->
 
 <drill lang="java" id="anagrams()">
 // אותם אותיות (אותה כמות של כל אות) רק בסדר שונה
+// אפשר להשתמש בפונקציה של תרגיל קודם
+//      count(string str, char ch)
 $public static $boolean $anagrams$($S$$tring$ s1, $S$$tring$ s2) {
         ^$
         ~r hb external-func
@@ -119,7 +124,7 @@ public static boolean $endsWith$(String a, String b) {
 }
 
 print($endsWith$("abcd", "cd"));        // $true$
-        ^what ~g hr func-name                   {1}
+        ^what ~g hr func-name                   {1}!
         ^? ~g hl result                         {+}
 print($endsWith$("abcd", "dd"));        // $false$
         ^what ~g hr func-name                   {1}
@@ -133,45 +138,51 @@ print($endsWith$($"abcd", "aabcd"$));     // $false$
 <!---------------------------------------------------------->
 
 <drill lang="java" id="isUpDown()">
++// $מה עושה הפונקציה?$                         {4}
+    ~g
+-// בודקת אם אותיות גדולות וקטנות מתחלפות אחת אחרי השניה       {4}
 public static $boolean $$isUpDown$($String $$str$) {
         ^$
         ~r hb return-type
         ^$ ~t                                   {1}
         ~r hb type-is-missing
-    $char $$firstCh$ = str.charAt(0);               {1}
+    $char $$ch$ = str.charAt(0);               {1}
         ^$
         ~r ht type-is-missing
-    $boolean $$up$ = firstCh >= 'A' $&&$ firstCh $<=$ 'Z';
+    $boolean $$prevIsUp$ = ch >= 'A' $&&$ ch $<=$ 'Z';
         ^$ ~t                                       {1}
         ~r ht type-is-missing
         ^and ~r ht java-not-python                  {3}
                     ^< ~r ht wrong-logic           {2}
     for (int i = 0; i < str.length(); i++) {
-        $char $$ch$ = str.charAt(i);                {1}
-            ^$
+        $ch$ = str.charAt(i);
+            ~g ht Is type missing?
+        $boolean $$chIsUp$ = ch >= 'A' $&&$ ch $<=$ 'Z';
+            ^$ ~t                                       {1}
             ~r ht type-is-missing
-        if (up $&&$ ch >= 'a' $&&$ ch $<=$ 'z') {
-                ^and ~r ht java-not-python                  {3}
-                ^and ~r ht java-not-python                  {3}
+            ^and ~r ht java-not-python                  {3}
                     ^< ~r ht wrong-logic           {2}
+        if (prevIsUp $&&$ chIsUp ) {
+                ^and ~r ht java-not-python                  {3}
             return false;
         }
-        if (!up $&&$ ch >= 'A' $&&$ ch $<=$ 'Z') {
+        if (!prevIsUp $&&$ !chIsUp ) {
                 ^and ~r ht java-not-python                  {3}
-                ^and ~r ht java-not-python                  {3}
-                    ^< ~r ht wrong-logic           {2}
             return false;
         }
--        up = !up;                                      {4}
-    $} $                                                {4}
-        ~r ht מה קורה עם משתנה up?
+        prevIsUp = chIsUp;
+    }
     return true;
 }
 
-print(isUpDown("abcd"));        // false
-print(isUpDown("AbCd"));        // true
-print(isUpDown("aBcD"));        // true
-print(isUpDown("AbcD"));        // false
+print(isUpDown("abcd"));        // $false$      {2}
+    ~t ~m
+print(isUpDown("AbCd"));        // $true$       {2}
+    ~t ~m
+print(isUpDown("aBcD"));        // $true$       {2}
+    ~t ~m
+print(isUpDown("AbcD"));        // $false$      {2}
+    ~t ~m
 </drill>
 
 <!---------------------------------------------------------->
@@ -180,9 +191,8 @@ print(isUpDown("AbcD"));        // false
 // מחזיר מחרוזת הפוכה
 public static String reverse(String str) {
     String rev = "";
-    for (int i = 0; i <= str.$length()$$-1$; i++) {
-            ~r ht index-vs-length
-            ^$
+    for (int i = 0; i $<$ str.length(); i++) {
+            ^<= ~r ht index-vs-length
         rev = $str.charAt(i)$ + $rev$;
             ^rev ~r ht wrong-logic
             ^str.charAt(i) ~r ht wrong-logic
@@ -243,8 +253,12 @@ public static boolean isRotation(String a, String b) {
             ^... ~r ht implement
 }
 
-print(isRotation("abcdef", "fabcde"));      // true
-print(isRotation("abcdef", "cdefab"));      // true
-print(isRotation("abcdef", "efabcd"));      // true
-print(isRotation("abcdef", "feabcd"));      // false
+print(isRotation("abcdef", "fabcde"));      // $true$
+    ~t ~m       {1}
+print(isRotation("abcdef", "cdefab"));      // $true$
+    ~t ~m       {1}
+print(isRotation("abcdef", "efabcd"));      // $true$
+    ~t ~m       {1}
+print(isRotation("abcdef", "feabcd"));      // $false$
+    ~t ~m       {1}
 </drill>
