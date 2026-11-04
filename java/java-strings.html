@@ -14,7 +14,9 @@
 
 <!---------------------------------------------------------->
 
-<drill lang="java" id="contains()">
+<drill lang="java" id="contains()"
+    youtube="https://youtu.be/DKIzaco7kTE"
+>
 public static boolean contains(String str, char ch) {
     for (int i = 0; i < str.$length$$()$; i++) {
             ~r ht length-is-func
@@ -40,7 +42,9 @@ print(contains("Abcd efgh", 'a'));  // $false$
 
 <!---------------------------------------------------------->
 
-<drill lang="java" id="count()">
+<drill lang="java" id="count()"
+    youtube="https://youtu.be/ym0didHe2zc"
+>
 public static int $count$(String str, char ch) {
         ^what ~g hr func-name                   {1}
     int $cnt$$ = 0$;
@@ -72,7 +76,9 @@ print($count$("aaabbc", 'c'));  // $1$
 
 <!---------------------------------------------------------->
 
-<drill lang="java" id="anagrams()">
+<drill lang="java" id="anagrams()"
+    youtube="https://youtu.be/91o8r725Eug"
+>
 // אותם אותיות (אותה כמות של כל אות) רק בסדר שונה
 // אפשר להשתמש בפונקציה של תרגיל קודם
 //      count(string str, char ch)
@@ -112,7 +118,9 @@ print(anagrams("aaabbc", "ababab"));    // $false$
 
 <!---------------------------------------------------------->
 
-<drill lang="java" id="endsWith()">
+<drill lang="java" id="endsWith()"
+    youtube="https://youtu.be/2hmKSNOu70Y"
+>
 public static boolean $endsWith$(String a, String b) {
         ^what ~g hr func-name                   {1}
 -    if (a.length() < b.length()) {             {2}
@@ -154,7 +162,7 @@ public static $boolean $$isUpDown$($String $$str$) {
         ~r ht type-is-missing
         ^and ~r ht java-not-python                  {3}
                     ^< ~r ht wrong-logic           {2}
-    for (int i = 0; i < str.length(); i++) {
+    for (int i = 1; i < str.length(); i++) {
         $ch$ = str.charAt(i);
             ~g ht Is type missing?
         $boolean $$chIsUp$ = ch >= 'A' $&&$ ch $<=$ 'Z';
